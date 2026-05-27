@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Feliz Día Mamá Maribel 💖</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Dancing+Script:wght@400;600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════ -->
+  <!-- CANVAS: Partículas de fondo globales    -->
+  <!-- ═══════════════════════════════════════ -->
+  <canvas id="bg-canvas"></canvas>
+
+  <!-- ═══════════════════════════════════════ -->
+  <!-- BOTÓN DE MÚSICA                        -->
+  <!-- ═══════════════════════════════════════ -->
+  <button class="music-btn" id="musicBtn" aria-label="Activar música">
+    <span class="music-icon">🎵</span>
+    <span class="music-label">Música</span>
+  </button>
+
+  <!-- ═══════════════════════════════════════ -->
+  <!-- LLUVIA DE CORAZONES (global)           -->
+  <!-- ═══════════════════════════════════════ -->
+  <div class="hearts-rain" id="heartsRain"></div>
+
+  <!-- ══════════════════════════════════════════════════ -->
+  <!-- SECCIÓN 1 — PANTALLA DE BIENVENIDA               -->
+  <!-- ══════════════════════════════════════════════════ -->
+  <section class="section active" id="section1">
+
+    <!-- Rosas laterales -->
+    <div class="rose rose-left">
+      <div class="rose-stem"></div>
+      <div class="rose-bloom">🌹</div>
+      <div class="rose-petal p1">🌸</div>
+      <div class="rose-petal p2">🌸</div>
+      <div class="rose-petal p3">🌸</div>
+    </div>
+    <div class="rose rose-right">
+      <div class="rose-stem"></div>
+      <div class="rose-bloom">🌹</div>
+      <div class="rose-petal p1">🌸</div>
+      <div class="rose-petal p2">🌸</div>
+      <div class="rose-petal p3">🌸</div>
+    </div>
+
+    <!-- Pétalos cayendo -->
+    <div class="petals-container" id="petalsContainer"></div>
+
+    <!-- Contenido central -->
+    <div class="hero-content">
+      <div class="sparkle-ring"></div>
+      <div class="greeting-badge">Día de la Madre 💖</div>
+      <h1 class="hero-title">
+        <span class="line1">Feliz Día</span>
+        <span class="line2">a la mejor mamá</span>
+        <span class="line3">del mundo</span>
+        <span class="name-highlight">MARIBEL</span>
+      </h1>
+      <p class="hero-sub">De tu hija <em>Dayana</em> 🌸</p>
+      <div class="floating-hearts">
+        <span>💖</span><span>💕</span><span>💗</span><span>💓</span><span>💞</span>
+      </div>
+      <button class="cta-btn" id="btn1" onclick="goToSection(2)">
+        <span class="btn-glow"></span>
+        💌 Presiona aquí
+      </button>
+    </div>
+
+  </section>
+
+  <!-- ══════════════════════════════════════════════════ -->
+  <!-- SECCIÓN 2 — CARTA INTERACTIVA                    -->
+  <!-- ══════════════════════════════════════════════════ -->
+  <section class="section" id="section2">
+    <div class="section-bg-glow"></div>
+
+    <div class="letter-wrapper">
+      <h2 class="section-title">Un mensaje especial para ti</h2>
+      <p class="section-hint">Presiona la carta</p>
+
+      <div class="envelope-scene" id="envelopeScene">
+        <!-- Sobre -->
+        <div class="envelope" id="envelope" onclick="openEnvelope()">
+          <div class="envelope-flap"></div>
+          <div class="envelope-body">
+            <div class="envelope-heart">💌</div>
+            <div class="envelope-seal">Toca aquí</div>
+          </div>
+        </div>
+
+        <!-- Papel con mensaje -->
+        <div class="letter-paper" id="letterPaper">
+          <div class="letter-header">💖</div>
+          <p class="letter-text">
+            Mamá Maribel,<br /><br />
+            Gracias mamá por ser la mujer que eres a pesar de que la distancia nos separa quiero que sepas lo mucho<br /><br />
+            que te amo gracias por cada momento que pasamos las dos el tiempo que estuve alla te mando abrazo a la distancia<br /><br />
+            Eres la mejor mamá del universo y te amo muchísimo. 🌹<br /><br />
+            <em>Con todo mi amor,<br />Dayana 💕</em>
+          </p>
+          <div class="letter-footer">✨ 💖 ✨</div>
+        </div>
+      </div>
+
+      <div class="letter-hearts" id="letterHearts"></div>
+
+      <button class="cta-btn secondary" id="btn2" style="display:none" onclick="goToSection(3)">
+        ✨ Presiona aquí
+      </button>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════ -->
+  <!-- SECCIÓN 3 — CORAZÓN GALÁCTICO                    -->
+  <!-- ══════════════════════════════════════════════════ -->
+  <section class="section" id="section3">
+    <div class="galaxy-bg"></div>
+
+    <div class="galaxy-content">
+      <h2 class="galaxy-title">Te amo mamá MARIBEL</h2>
+
+      <div class="galaxy-scene">
+        <!-- Planetas orbitando -->
+        <div class="orbit orbit2"><div class="planet p-purple">⭐</div></div>
+        <div class="orbit orbit3"><div class="planet p-blue">🌙</div></div>
+        <div class="orbit orbit4"><div class="planet">🦋</div></div>
+        <div class="orbit orbit5"><div class="planet">💫</div></div>
+        <div class="orbit orbit6"><div class="planet">🌺</div></div>
+
+
+        <!-- Corazón cósmico -->
+        <div class="cosmic-heart" id="cosmicHeart">
+          <canvas id="heartCanvas"></canvas>
+          <div class="heart-text">
+            <span>Te amo</span>
+            <span>mamá</span>
+            <span class="heart-name">Maribel 💖</span>
+          </div>
+        </div>
+
+        <!-- Frases flotando -->
+        <div class="floating-phrases">
+          <span class="phrase ph1">Gracias por tu amor infinito</span>
+          <span class="phrase ph2">Eres mi estrella favorita</span>
+          <span class="phrase ph3">La mejor mamá del universo</span>
+          <span class="phrase ph4">Mi querida madre</span>
+          <span class="phrase ph5">Que tengas un lindo dia</span>
+          <span class="phrase ph6">Te amo mamá</span>
+        </div>
+      </div>
+
+      <button class="cta-btn galaxy-btn" onclick="goToSection(4)">
+        💫 Continúa
+      </button>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════ -->
+  <!-- SECCIÓN 4 — GALERÍA POLAROID                     -->
+  <!-- ══════════════════════════════════════════════════ -->
+  <section class="section" id="section4">
+    <div class="section-inner">
+      <h2 class="section-title glow-title">🌸 Recuerdos que guardo en mi corazón</h2>
+      <h4 class="section-title glow-title">😍 presiona las imagenes</h4>
+
+      <div class="polaroid-grid">
+        <div class="polaroid" onclick="flipPolaroid(this)">
+          <div class="polaroid-inner">
+            <div class="polaroid-front">
+              <div class="polaroid-photo">
+                <img src="foto4.jpg" alt="Recuerdo 1" style="width:100%; height:100%; object-fit:cover;" />
+              </div>
+              <p class="polaroid-caption">Tus abrazos</p>
+            </div>
+            <div class="polaroid-back">
+              <p>"Tu abrazo es mi hogar favorito 💖"</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="polaroid" onclick="flipPolaroid(this)">
+          <div class="polaroid-inner">
+            <div class="polaroid-front">
+              <div class="polaroid-photo">
+                <img src="foto2.jpg" alt="Recuerdo 1" style="width:100%; height:100%; object-fit:cover;" />
+              </div>
+              <p class="polaroid-caption">Tu sonrisa</p>
+            </div>
+            <div class="polaroid-back">
+              <p>"te amo mucho mamá 🌸"</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="polaroid" onclick="flipPolaroid(this)">
+          <div class="polaroid-inner">
+            <div class="polaroid-front">
+              <div class="polaroid-photo">
+                <img src="foto3.jpg" alt="Recuerdo 1" style="width:100%; height:100%; object-fit:cover;" />
+              </div>
+              <p class="polaroid-caption">Tu amor</p>
+            </div>
+            <div class="polaroid-back">
+              <p>"un recuerdo hermoso al volverte a ver 💕"</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="polaroid" onclick="flipPolaroid(this)">
+          <div class="polaroid-inner">
+            <div class="polaroid-front">
+              <div class="polaroid-photo">
+                <div class="photo-art art5">💐</div>
+              </div>
+              <p class="polaroid-caption">Tu fuerza</p>
+            </div>
+            <div class="polaroid-back">
+              <p>"Gracias por cada momento que pasamos juntas ⭐"</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="polaroid" onclick="flipPolaroid(this)">
+          <div class="polaroid-inner">
+            <div class="polaroid-front">
+              <div class="polaroid-photo">
+              <img src="foto1.jpg" alt="Recuerdo 1" style="width:100%; height:100%; object-fit:cover;" />
+              </div>
+              <p class="polaroid-caption">Tus cuidados</p>
+            </div>
+            <div class="polaroid-back">
+              <p>"Gracias por cuidarme incluso cuando no lo merecía 🌙"</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="polaroid" onclick="flipPolaroid(this)">
+          <div class="polaroid-inner">
+            <div class="polaroid-front">
+              <div class="polaroid-photo">
+                <div class="photo-art art6">🦋</div>
+              </div>
+              <p class="polaroid-caption">Tus palabras</p>
+            </div>
+            <div class="polaroid-back">
+              <p>"Tus palabras siempre me dan fuerza 🦋"</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <button class="cta-btn secondary" onclick="goToSection(5)">
+        🌹 Hay más para ti
+      </button>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════ -->
+  <!-- SECCIÓN 5 — FRASES ANIMADAS (MÁQUINA DE ESCRIBIR) -->
+  <!-- ══════════════════════════════════════════════════ -->
+  <section class="section" id="section5">
+    <div class="typewriter-scene">
+      <h2 class="section-title glow-title">Palabras desde el alma</h2>
+      <div class="typewriter-card">
+        <div class="typewriter-icon">✍️</div>
+        <p class="typewriter-text" id="typewriterText"></p>
+        <span class="cursor">|</span>
+      </div>
+      <div class="phrase-dots" id="phraseDots"></div>
+
+      <button class="cta-btn" id="btn5" style="opacity:0;pointer-events:none" onclick="goToSection(6)">
+        💖 Presiona Mamita
+      </button>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════ -->
+  <!-- SECCIÓN 6 — FINAL EMOTIVO                        -->
+  <!-- ══════════════════════════════════════════════════ -->
+  <section class="section" id="section6">
+    <div class="final-hearts-rain" id="finalHeartsRain"></div>
+    <div class="final-content">
+      <div class="final-glow-ring"></div>
+      <div class="final-emoji">💖</div>
+      <h1 class="final-title">
+        Gracias por existir<br />
+        <span class="final-name">mamá Maribel</span>
+      </h1>
+      <p class="final-sub">
+        Este mundo es más hermoso porque tú estás en él.<br />
+        Te amamos hoy y siempre. 🌹
+      </p>
+      <p class="final-sign">Con todo el amor del mundo tu hija,<br /><em>Dayana Esther 💕</em></p>
+
+      <div class="final-flowers">
+        <span>🌸</span><span>🌹</span><span>🌺</span><span>🌷</span><span>🌸</span>
+      </div>
+
+      <button class="cta-btn final-back-btn" onclick="goToSection(1)">
+        🏠 Volver al inicio
+      </button>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════ -->
+  <!-- AUDIO (silencioso, generado por JS)    -->
+  <!-- ═══════════════════════════════════════ -->
+      <audio id="bgMusic" loop>
+        <source src="audio.mp3" type="audio/mpeg" />
+      </audio>
+
+  <script src="script.js"></script>
+</body>
+</html>
